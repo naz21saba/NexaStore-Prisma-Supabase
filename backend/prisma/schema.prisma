@@ -1,0 +1,80 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique
+  price       Float
+  category    String
+  description String     @default("")
+  createdAt   DateTime   @default(now())
+  cartItem    CartItem?
+
+  @@map("products")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  name      String
+  comment   String
+  rating    Int
+  createdAt DateTime @default(now())
+
+  @@map("reviews")
+}
+
+model CartItem {
+  id        Int      @id @default(autoincrement())
+  productId Int      @unique
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("cart_items")
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  customerName String
+  address      String
+  subtotal     Float
+  shipping     Float
+  tax          Float
+  total        Float
+  status       String      @default("Placed")
+  createdAt    DateTime    @default(now())
+  items        OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        Int    @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  name      String
+  price     Float
+  category  String
+  quantity  Int
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("order_items")
+}

@@ -1,0 +1,39 @@
+{
+  "name": "nexastore-nestjs-prisma-supabase",
+  "version": "2.0.0",
+  "private": true,
+  "description": "NexaStore Bootstrap frontend with NestJS, Prisma ORM and Supabase PostgreSQL",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "setup:env": "node scripts/setup-env.js",
+    "db:check": "tsx scripts/check-db.ts",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "prisma:generate": "prisma generate",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "build": "prisma generate && nest build"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/platform-express": "^12.0.0",
+    "@prisma/adapter-pg": "^7.0.0",
+    "@prisma/client": "^7.0.0",
+    "dotenv": "^17.2.3",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@nestjs/schematics": "^12.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.5",
+    "prisma": "^7.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.0"
+  }
+}

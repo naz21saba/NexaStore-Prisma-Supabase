@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+src/generated/prisma/
+*.tsbuildinfo
+prisma.config.js
+prisma.config.d.ts
+prisma.config.js.map
+prisma/*.js
+prisma/*.d.ts
+prisma/*.js.map
+scripts/*.d.ts
+scripts/*.js.map
+scripts/check-db.js
