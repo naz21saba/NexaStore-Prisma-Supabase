@@ -1,4 +1,9 @@
-const API_URL = "http://localhost:3000";
+const API_URL =
+  window.location.protocol === "file:" ||
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000"
+    : "__API_URL__";
 
 // ---------------- CUSTOM TOAST POPUP ----------------
 // Replaces the browser's default alert() with a styled popup.
