@@ -151,3 +151,35 @@ npm run start:dev
 SECURITY NOTE
 =============
 This is a classroom/demo login flow. Passwords are stored plainly to keep the assignment focused on the database request flow. A real production application should hash passwords and use proper authentication.
+
+
+FRONTEND AND BACKEND CONNECTIVITY
+=================================
+
+The Bootstrap frontend is connected to the NestJS backend using JavaScript fetch().
+
+Request flow:
+
+Frontend
+-> fetch()
+-> NestJS Controller
+-> Service
+-> Prisma
+-> Supabase PostgreSQL
+-> JSON Response
+-> Frontend UI
+
+Connected features:
+- GET /products
+- POST /cart
+- GET /cart
+- PUT /cart/:id
+- DELETE /cart/:id
+- POST /signup
+- POST /login
+- GET /reviews
+- POST /reviews
+- POST /checkout
+
+The frontend runs through Live Server and NestJS runs on http://localhost:3000.
+CORS is enabled in main.ts so both can communicate.
